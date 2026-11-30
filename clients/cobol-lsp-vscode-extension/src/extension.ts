@@ -201,11 +201,12 @@ export async function activate(
       async registerDialect(
         extensionId: string,
         dialect: unknown,
-        handler: V2StartProcessingHandler,
+        handler: unknown,
       ) {
         if (
           typeof extensionId !== "string" ||
-          !isV2RuntimeDialectDetail(dialect)
+          !isV2RuntimeDialectDetail(dialect) ||
+          typeof handler !== "function"
         ) {
           throw Error("Invalid `dialect` argument" + JSON.stringify(dialect));
         }
@@ -219,7 +220,13 @@ export async function activate(
             keywords: dialect.keywords,
             isCopyStatement: dialect.isCopyStatement,
           },
-          handler,
+          (context, text) => {
+              try {
+                  return Promise.resolve(handler(context, text));
+              } catch (e) {
+                  return Promise.reject(e);
+              }
+          },
           dialectService,
         );
       },
