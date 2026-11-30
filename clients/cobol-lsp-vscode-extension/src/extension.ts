@@ -221,11 +221,11 @@ export async function activate(
             isCopyStatement: dialect.isCopyStatement,
           },
           (context, text) => {
-              try {
-                  return Promise.resolve(handler(context, text));
-              } catch (e) {
-                  return Promise.reject(e);
-              }
+            try {
+              return Promise.resolve(handler(context, text));
+            } catch (e) {
+              return Promise.reject(e);
+            }
           },
           dialectService,
         );

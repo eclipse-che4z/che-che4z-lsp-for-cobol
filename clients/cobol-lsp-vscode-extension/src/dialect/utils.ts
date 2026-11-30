@@ -1,5 +1,8 @@
 import * as vscode from "vscode";
-import { __ExtensionV1DialectDetail, __ExtensionV2DialectDetail } from "@code4z/cobol-dialect-api";
+import {
+  __ExtensionV1DialectDetail,
+  __ExtensionV2DialectDetail,
+} from "@code4z/cobol-dialect-api";
 
 export const isV1RuntimeDialectDetail = (
   dialect: unknown,
