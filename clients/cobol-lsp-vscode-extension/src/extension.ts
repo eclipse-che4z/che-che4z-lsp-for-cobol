@@ -18,7 +18,6 @@ import { gotoCopybookSettings } from "./commands/OpenSettingsCommand";
 import type {
   __ExtensionApi,
   CopyStatementParser,
-  V2DialectDetail,
   V2StartProcessingHandler,
 } from "@code4z/cobol-dialect-api";
 import {
@@ -201,7 +200,7 @@ export async function activate(
     v2: {
       async registerDialect(
         extensionId: string,
-        dialect: V2DialectDetail,
+        dialect: unknown,
         handler: V2StartProcessingHandler,
       ) {
         if (
@@ -358,7 +357,7 @@ export interface DialectDetailV1 {
   description: string;
   jar: vscode.Uri;
   snippets: vscode.Uri;
-  isCopyStatement?: CopyStatementParser;
+  isCopyStatement: CopyStatementParser | undefined;
 }
 
 export interface DialectDetailV2 {
@@ -366,7 +365,7 @@ export interface DialectDetailV2 {
   description: string;
   snippets: vscode.Uri;
   keywords?: vscode.Uri;
-  isCopyStatement?: CopyStatementParser;
+  isCopyStatement: CopyStatementParser | undefined;
 }
 
 const registerNewDialectV1 = async (

@@ -115,7 +115,7 @@ export interface __ExtensionV1DialectDetail {
   description: string;
   jar: string;
   snippets: string;
-  isCopyStatement?: CopyStatementParser;
+  isCopyStatement?: CopyStatementParser | undefined;
 }
 
 export interface V1Api {

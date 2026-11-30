@@ -150,7 +150,7 @@ export interface __ExtensionV2DialectDetail {
   description: string;
   snippets: vscode.Uri;
   keywords?: vscode.Uri;
-  isCopyStatement?: CopyStatementParser;
+  isCopyStatement?: CopyStatementParser | undefined;
 }
 
 export interface V2Api {
