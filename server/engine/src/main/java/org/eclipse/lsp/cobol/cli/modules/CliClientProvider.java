@@ -21,10 +21,12 @@ import java.io.File;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.util.Collections;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
 import lombok.Setter;
 import lombok.extern.slf4j.Slf4j;
+import org.eclipse.lsp.cobol.lsp.DialectItemDTO;
 import org.eclipse.lsp.cobol.lsp.jrpc.CobolLanguageClient;
 import org.eclipse.lsp4j.*;
 
@@ -102,6 +104,11 @@ public class CliClientProvider implements Provider<CobolLanguageClient> {
         }
       }
       return CompletableFuture.completedFuture(null);
+    }
+
+    @Override
+    public CompletableFuture<List<DialectItemDTO>> availableDialects() {
+      return CompletableFuture.completedFuture(Collections.emptyList());
     }
   }
 }
