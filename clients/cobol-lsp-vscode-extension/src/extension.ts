@@ -201,7 +201,7 @@ export async function activate(
       async registerDialect(
         extensionId: string,
         dialect: unknown,
-        handler: unknown,
+        handler: V2StartProcessingHandler,
       ) {
         if (
           typeof extensionId !== "string" ||
@@ -224,7 +224,9 @@ export async function activate(
             try {
               return Promise.resolve(handler(context, text));
             } catch (e) {
-              return Promise.reject(e);
+              return Promise.reject(
+                e instanceof Error ? e : new Error(String(e)),
+              );
             }
           },
           dialectService,
