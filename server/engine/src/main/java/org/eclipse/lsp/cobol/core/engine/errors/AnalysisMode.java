@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 Broadcom.
+ * Copyright (c) 2025 Broadcom.
  * The term "Broadcom" refers to Broadcom Inc. and/or its subsidiaries.
  *
  * This program and the accompanying materials are made
@@ -12,10 +12,13 @@
  *    Broadcom - initial API and implementation
  *
  */
+package org.eclipse.lsp.cobol.core.engine.errors;
 
-package org.eclipse.lsp.cobol.common;
-
+/**
+ * Diagnostics sensitivity supplied by the client based on {@link
+ * org.eclipse.lsp.cobol.service.settings.SettingsParametersEnum#ANALYSIS_MODE}
+ */
 public enum AnalysisMode {
-  ADVANCED,
-  BASIC
+  BASIC,
+  ADVANCED;
 }

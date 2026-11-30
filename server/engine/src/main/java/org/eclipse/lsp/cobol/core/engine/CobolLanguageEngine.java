@@ -176,10 +176,7 @@ public class CobolLanguageEngine {
                   .symbolTableMap(ImmutableMap.of())
                   .build(),
               ctx.getAccumulatedErrors().stream()
-                  .filter(
-                      err ->
-                          errorFinalizerService.keepDiagnotics(
-                              err, TOLERATED_ERRORS, analysisConfig.getAnalysisMode()))
+                  .filter(err -> errorFinalizerService.keepDiagnotics(err, TOLERATED_ERRORS))
                   .map(errorFinalizerService::localizeErrorMessage)
                   .collect(toList())),
           documentUri);
@@ -194,10 +191,7 @@ public class CobolLanguageEngine {
                   .symbolTableMap(processingResult.getSymbolTableMap())
                   .build(),
               ctx.getAccumulatedErrors().stream()
-                  .filter(
-                      err ->
-                          errorFinalizerService.keepDiagnotics(
-                              err, TOLERATED_ERRORS, analysisConfig.getAnalysisMode()))
+                  .filter(err -> errorFinalizerService.keepDiagnotics(err, TOLERATED_ERRORS))
                   .map(errorFinalizerService::localizeErrorMessage)
                   .collect(toList())),
           documentUri);

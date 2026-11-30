@@ -109,11 +109,7 @@ public class DialectService {
       List<SyntaxError> dialectErrors = orderedDialect.extend(context);
       dialectErrors.stream()
           .filter(
-              err ->
-                  errorFinalizerService.keepDiagnotics(
-                      err,
-                      orderedDialect.getFatalErrorCodes(),
-                      context.getConfig().getAnalysisMode()))
+              err -> errorFinalizerService.keepDiagnotics(err, orderedDialect.getFatalErrorCodes()))
           .forEach(
               e ->
                   e.getLocation()
