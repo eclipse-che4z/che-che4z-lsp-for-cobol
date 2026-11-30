@@ -37,12 +37,16 @@ export const isV2RuntimeDialectDetail = (
   if (!("name" in dialect) || typeof dialect.name !== "string") return false;
   if (!("description" in dialect) || typeof dialect.description !== "string")
     return false;
-  if (!("snippets" in dialect) || typeof dialect.snippets !== "object")
+  if (
+    !("snippets" in dialect) ||
+    typeof dialect.snippets !== "object" ||
+    dialect.snippets === null
+  )
     return false;
   if (
     "keywords" in dialect &&
     dialect.keywords !== undefined &&
-    typeof dialect.keywords !== "object"
+    (typeof dialect.keywords !== "object" || dialect.keywords === null)
   )
     return false;
   if (
