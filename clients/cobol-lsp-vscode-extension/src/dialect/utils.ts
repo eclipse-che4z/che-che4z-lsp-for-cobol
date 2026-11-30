@@ -1,5 +1,8 @@
 import * as vscode from "vscode";
-import { __ExtensionV1DialectDetail } from "@code4z/cobol-dialect-api";
+import {
+  __ExtensionV1DialectDetail,
+  __ExtensionV2DialectDetail,
+} from "@code4z/cobol-dialect-api";
 
 export const isV1RuntimeDialectDetail = (
   dialect: unknown,
@@ -13,6 +16,7 @@ export const isV1RuntimeDialectDetail = (
     return false;
   if (
     "isCopyStatement" in dialect &&
+    typeof dialect.isCopyStatement !== "undefined" &&
     typeof dialect.isCopyStatement !== "function"
   )
     return false;
@@ -28,21 +32,26 @@ export const isV1RuntimeDialectDetail = (
 
 export const isV2RuntimeDialectDetail = (
   dialect: unknown,
-): dialect is __ExtensionV1DialectDetail => {
+): dialect is __ExtensionV2DialectDetail => {
   if (dialect === null || typeof dialect !== "object") return false;
   if (!("name" in dialect) || typeof dialect.name !== "string") return false;
   if (!("description" in dialect) || typeof dialect.description !== "string")
     return false;
-  if (!("snippets" in dialect) || typeof dialect.snippets !== "object")
+  if (
+    !("snippets" in dialect) ||
+    typeof dialect.snippets !== "object" ||
+    dialect.snippets === null
+  )
     return false;
   if (
     "keywords" in dialect &&
     dialect.keywords !== undefined &&
-    typeof dialect.keywords !== "object"
+    (typeof dialect.keywords !== "object" || dialect.keywords === null)
   )
     return false;
   if (
     "isCopyStatement" in dialect &&
+    typeof dialect.isCopyStatement !== "undefined" &&
     typeof dialect.isCopyStatement !== "function"
   )
     return false;

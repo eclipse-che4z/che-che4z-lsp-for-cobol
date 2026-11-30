@@ -18,7 +18,6 @@ import { gotoCopybookSettings } from "./commands/OpenSettingsCommand";
 import type {
   __ExtensionApi,
   CopyStatementParser,
-  V2DialectDetail,
   V2StartProcessingHandler,
 } from "@code4z/cobol-dialect-api";
 import {
@@ -226,12 +225,13 @@ export async function activate(
     v2: {
       async registerDialect(
         extensionId: string,
-        dialect: V2DialectDetail,
+        dialect: unknown,
         handler: V2StartProcessingHandler,
       ) {
         if (
           typeof extensionId !== "string" ||
-          !isV2RuntimeDialectDetail(dialect)
+          !isV2RuntimeDialectDetail(dialect) ||
+          typeof handler !== "function"
         ) {
           throw Error("Invalid `dialect` argument" + JSON.stringify(dialect));
         }
@@ -245,7 +245,15 @@ export async function activate(
             keywords: dialect.keywords,
             isCopyStatement: dialect.isCopyStatement,
           },
-          handler,
+          (context, text) => {
+            try {
+              return Promise.resolve(handler(context, text));
+            } catch (e) {
+              return Promise.reject(
+                e instanceof Error ? e : new Error(String(e)),
+              );
+            }
+          },
           dialectService,
         );
       },
@@ -392,7 +400,7 @@ export interface DialectDetailV1 {
   description: string;
   jar: vscode.Uri;
   snippets: vscode.Uri;
-  isCopyStatement?: CopyStatementParser;
+  isCopyStatement: CopyStatementParser | undefined;
 }
 
 export interface DialectDetailV2 {
@@ -400,7 +408,7 @@ export interface DialectDetailV2 {
   description: string;
   snippets: vscode.Uri;
   keywords?: vscode.Uri;
-  isCopyStatement?: CopyStatementParser;
+  isCopyStatement: CopyStatementParser | undefined;
 }
 
 const registerNewDialectV1 = async (
