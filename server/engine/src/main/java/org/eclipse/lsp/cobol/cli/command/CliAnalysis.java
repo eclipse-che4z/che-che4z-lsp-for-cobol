@@ -129,7 +129,8 @@ public class CliAnalysis implements Callable<Integer> {
     } catch (Exception e) {
       JsonObject result = createResultJson();
       result.addProperty(
-          "crash", e.getMessage() != null && e.getMessage().isEmpty() ? "error" : e.getMessage());
+          "crash",
+          e.getMessage() == null || e.getMessage().isEmpty() ? e.toString() : e.getMessage());
       System.out.println(CliUtils.GSON.toJson(result));
       return Cli.FAILURE;
     }
