@@ -12,12 +12,20 @@ COBOL Language Support for IDMS is an add-on for the [COBOL Language Support](ht
 ## Address Software Requirements
 
 - COBOL Language Support extension version 2.1.0 or higher.
-- Java version 8 or higher with the PATH variable correctly configured. For more information, see the [Java documentation](https://www.java.com/en/download/help/path.html).
 
 ## Getting Started
 
 To enable COBOL Language Support for IDMS, follow the instructions in the [COBOL Language Support](https://marketplace.visualstudio.com/items?itemName=broadcomMFD.cobol-language-support) documentation. Use the string "IDMS" to enable the IDMS dialect in your extension settings or in a processor group.
 
+### Configure Dialect Implementation
+
+There are two available implementations of COBOL Language Support for IDMS. Select the implementation that you want to use in the extension setting **Cobol-Lsp > Idms > Dialect > Api > Version**.
+
+* **Legacy** (default)
+    * Uses the Java-based implementation. This implementation requires Java 8 to be installed on your workstation with the PATH environment variable correctly configured.
+* **New**
+    * Uses the Java-agnostic implementation.
+ 
 ## LSP Features
 
 COBOL Language Support for IDMS enables the following LSP features:
