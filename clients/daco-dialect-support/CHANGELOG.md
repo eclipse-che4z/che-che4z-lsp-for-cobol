@@ -2,6 +2,9 @@
 
 All notable changes to the "COBOL Language Support for DaCo" extension are documented in this file.
 
+## 1.0.8 (2026-12-03)
+- Add error code to diagnostics
+
 ## 1.0.7 (2026-05-26)
 - Align as per COBOL Language Server Extension version 2.5.0
 

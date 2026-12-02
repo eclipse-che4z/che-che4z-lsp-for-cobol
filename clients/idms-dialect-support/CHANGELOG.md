@@ -2,6 +2,10 @@
 
 All notable changes to the "COBOL Language Support for IDMS" extension are documented in this file.
 
+## 1.0.10 (2026-12-03)
+
+- Add error code to diagnostics
+
 ## 1.0.9 (2026-11-19)
 
 - Omit parsing EXEC blocks in IDMS

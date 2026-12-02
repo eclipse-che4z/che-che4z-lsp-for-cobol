@@ -1,6 +1,18 @@
 # Changelog
 All notable changes to the COBOL Language Support extension are documented in this file.
 
+## [2.6.0](https://github.com/eclipse-che4z/che-che4z-lsp-for-cobol/compare/2.5.2...2.6.0) (2026-12-03)
+
+### Bug Fixes
+* Adjust dialect types ([#3199](https://github.com/eclipse-che4z/che-che4z-lsp-for-cobol/issues/3199)) ([65c36d6](https://github.com/eclipse-che4z/che-che4z-lsp-for-cobol/commit/65c36d6055d819824ed1ae5c691391c95afc88a2))
+* Cli crashes due to an unimplemented method ([#3204](https://github.com/eclipse-che4z/che-che4z-lsp-for-cobol/issues/3204)) ([b86b111](https://github.com/eclipse-che4z/che-che4z-lsp-for-cobol/commit/b86b111ffbd156c85b688c489be096c2b83710ff))
+
+### Features
+* External config provider support ([#3185](https://github.com/eclipse-che4z/che-che4z-lsp-for-cobol/pull/3185)) ([8cc48e9](https://github.com/eclipse-che4z/che-che4z-lsp-for-cobol/commit/8cc48e9a41aebcb9bba50b31b99e8827862c4003))
+
+### Reverts
+* Revert "Feature/use basic mode 4 app analyzer (#3082)" (#3200) ([ebf2a1e](https://github.com/eclipse-che4z/che-che4z-lsp-for-cobol/commit/ebf2a1e5d889448e966e363c03ac452eb56cac67)), closes [#3082](https://github.com/eclipse-che4z/che-che4z-lsp-for-cobol/issues/3082) [#3200](https://github.com/eclipse-che4z/che-che4z-lsp-for-cobol/issues/3200)
+
 # [2.5.2](https://github.com/eclipse-che4z/che-che4z-lsp-for-cobol/compare/2.5.1...2.5.2) (2026-11-17)
 
 ### Bug Fixes
