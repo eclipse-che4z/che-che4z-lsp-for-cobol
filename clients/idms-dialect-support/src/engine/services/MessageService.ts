@@ -15,6 +15,20 @@ import * as vscode from "vscode";
 
 type Messages = Record<string, string>;
 
+/** Key and arguments of a localized message */
+export interface MessageTemplate {
+  key: string;
+  args?: unknown[];
+}
+
+/** Optional properties of a diagnostic created by {@link MessageService.createDiagnostic} */
+export interface DiagnosticOptions {
+  /** Defaults to Error */
+  severity?: vscode.DiagnosticSeverity;
+  /** Defaults to the message key */
+  code?: string;
+}
+
 export class MessageService {
   private readonly messages: Messages;
 
@@ -42,6 +56,33 @@ export class MessageService {
     }
 
     return this.format(template, args);
+  }
+
+  /**
+   * Create a diagnostic with a localized message. Its code defaults to the
+   * message key, which lets the server recognize the diagnostic, e.g. to
+   * suppress it in BASIC analysis mode.
+   *
+   * @param range range of the diagnostic
+   * @param template key and arguments of the message
+   * @param options severity and code overrides
+   * @returns the diagnostic
+   */
+  public createDiagnostic(
+    range: vscode.Range,
+    template: MessageTemplate,
+    {
+      severity = vscode.DiagnosticSeverity.Error,
+      code = template.key,
+    }: DiagnosticOptions = {},
+  ): vscode.Diagnostic {
+    const diagnostic = new vscode.Diagnostic(
+      range,
+      this.get(template.key, ...(template.args ?? [])),
+      severity,
+    );
+    diagnostic.code = code;
+    return diagnostic;
   }
 
   private format(template: string, args: unknown[]): string {

@@ -49,6 +49,7 @@ export function addParsingErrors(
       severity: vscode.DiagnosticSeverity.Error,
       message: error.message,
       range: error.range,
+      code: error.code,
     });
   });
 }

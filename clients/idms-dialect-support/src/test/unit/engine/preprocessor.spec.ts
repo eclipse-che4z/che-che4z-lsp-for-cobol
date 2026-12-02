@@ -141,6 +141,7 @@ describe("IdmsPreprocessor", () => {
         text.indexOf(name) + name.length,
       ),
       source: "COBOL Language Support (dialect)",
+      code: "parsers.maxLength",
     });
   });
 
@@ -170,6 +171,7 @@ describe("IdmsPreprocessor", () => {
         message: `The length ${length} is not allowed. Allowed values are 16, 18.`,
         range: expectRange(0, text.length - length.length, 0, text.length),
         source: "COBOL Language Support (dialect)",
+        code: "cobolParser.subSchemaNameLength",
       });
     },
   );
@@ -201,6 +203,7 @@ describe("IdmsPreprocessor", () => {
       message: "Max length limit of 8 bytes allowed for program name.",
       range: expectRange(1, 31, 1, 43),
       source: "COBOL Language Support (dialect)",
+      code: "parsers.maxLength",
     });
   });
 
@@ -270,6 +273,7 @@ describe("IdmsPreprocessor", () => {
           "IDMS level not adjusted. 50 (2 + 48) exceeds maximum level adjustment of 49",
         severity: vscode.DiagnosticSeverity.Warning,
         range: expectRange(1, 7, 1, 9),
+        code: "IdmsDialect.maxAdjustmentExceed",
       }),
     );
     expect(copybookContext.replace).toHaveBeenNthCalledWith(
@@ -300,6 +304,7 @@ describe("IdmsPreprocessor", () => {
         message: "MISSING: Copybook not found",
         severity: vscode.DiagnosticSeverity.Error,
         range: expectRange(0, 17, 0, 24),
+        code: "missing copybook",
       }),
     );
     expect(context.replace).toHaveBeenCalledWith(expectRange(0, 7, 0, 25), "");
@@ -369,6 +374,7 @@ describe("IdmsPreprocessor", () => {
       expect.objectContaining({
         message: "LOOP: Copybook has circular dependency",
         range: expectRange(0, 20, 0, 24),
+        code: "missing copybook",
       }),
     );
     expect(copybookContext.replace).toHaveBeenCalledWith(

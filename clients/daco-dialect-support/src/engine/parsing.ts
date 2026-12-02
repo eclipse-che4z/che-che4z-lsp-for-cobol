@@ -47,6 +47,7 @@ import { MessageService } from "./services/MessageService";
 import {
   BLANK_STATEMENT,
   BLANK_VALUE,
+  CODE_OBSOLETE_CODE,
   CopybookDescriptor,
   CopybookDescriptorPD,
   DiagnosticMessage,
@@ -62,6 +63,7 @@ import {
   createOptionsStr,
   tryParseInt,
 } from "./util";
+import { DialectValidationException } from "../antlr/MessageServiceParser";
 
 export class CollectingErrorListener extends BaseErrorListener {
   public readonly errors: ParseError[] = [];
@@ -72,7 +74,7 @@ export class CollectingErrorListener extends BaseErrorListener {
     line: number,
     charPositionInLine: number,
     msg: string,
-    _e: RecognitionException | null,
+    e: RecognitionException | null,
   ): void {
     this.errors.push({
       line,
@@ -83,6 +85,7 @@ export class CollectingErrorListener extends BaseErrorListener {
         line,
         charPositionInLine,
       ),
+      code: e instanceof DialectValidationException ? e.code : undefined,
     });
   }
 
@@ -409,6 +412,7 @@ export class StatementsVisitor extends StatementsParserVisitor<
           diagnostics.push({
             severity: vscode.DiagnosticSeverity.Warning,
             template: "parsers.deprecated",
+            code: CODE_OBSOLETE_CODE,
           });
         }
 
@@ -475,11 +479,13 @@ export class StatementsVisitor extends StatementsParserVisitor<
       const length = tryParseInt(ctx._lengthToken.getText());
 
       if (length !== undefined && !(length >= 80 && length <= 200)) {
-        this.diagnostics.push({
-          severity: vscode.DiagnosticSeverity.Warning,
-          message: this.messageService.get("parsers.intRangeValue", 80, 200),
-          range: constructRange(ctx._lengthToken),
-        });
+        this.diagnostics.push(
+          this.messageService.createDiagnostic(
+            constructRange(ctx._lengthToken),
+            { key: "parsers.intRangeValue", args: [80, 200] },
+            { severity: vscode.DiagnosticSeverity.Warning },
+          ),
+        );
       }
     }
     return this.visitChildren(ctx) ?? [];

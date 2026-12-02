@@ -137,6 +137,7 @@ describe("parsing test", () => {
     const result = visitor.visitDacoStatements(ctx);
     expect(result).toHaveLength(1);
     expect(result[0].diagnostics).toHaveLength(1);
+    expect(result[0].diagnostics[0].code).toBe("cobolParser.ObsoleteCode");
   });
 
   it("should substitute with value the IF ROW clause context", () => {

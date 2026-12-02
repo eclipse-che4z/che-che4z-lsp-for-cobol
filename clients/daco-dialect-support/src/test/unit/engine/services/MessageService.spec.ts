@@ -45,6 +45,56 @@ describe("MessageService test", () => {
     expect(result).toBe("Hello, {0}!");
   });
 
+  describe("createDiagnostic", () => {
+    const range = new vscode.Range(
+      new vscode.Position(0, 0),
+      new vscode.Position(0, 1),
+    );
+
+    it("should localize the message and use the key as code", () => {
+      const diagnostic = messageService.createDiagnostic(range, {
+        key: "test.key",
+        args: ["World"],
+      });
+
+      expect(diagnostic).toEqual(
+        expect.objectContaining({
+          range,
+          message: "Hello, World!",
+          severity: vscode.DiagnosticSeverity.Error,
+          code: "test.key",
+        }),
+      );
+    });
+
+    it("should apply severity and code overrides", () => {
+      const diagnostic = messageService.createDiagnostic(
+        range,
+        { key: "test.key" },
+        { severity: vscode.DiagnosticSeverity.Warning, code: "custom" },
+      );
+
+      expect(diagnostic.severity).toBe(vscode.DiagnosticSeverity.Warning);
+      expect(diagnostic.code).toBe("custom");
+    });
+
+    it("should fall back to the key when the code override is undefined", () => {
+      const diagnostic = messageService.createDiagnostic(
+        range,
+        { key: "test.key" },
+        { code: undefined },
+      );
+
+      expect(diagnostic.code).toBe("test.key");
+    });
+
+    it("should throw for missing keys", () => {
+      expect(() =>
+        messageService.createDiagnostic(range, { key: "unknown.key" }),
+      ).toThrow("Missing message: unknown.key");
+    });
+  });
+
   it("should create MessageService object with correct messages", async () => {
     const context = {
       extensionUri: URI.file("/path/to/extension"),

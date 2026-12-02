@@ -151,10 +151,10 @@ export class DaCoPreprocessor {
       }
       descriptor.diagnostics.forEach((d) => {
         context.addDiagnostic(
-          new vscode.Diagnostic(
+          this.messageService.createDiagnostic(
             descriptor.statementRange,
-            this.messageService.get(d.template),
-            d.severity,
+            { key: d.template },
+            { severity: d.severity, code: d.code },
           ),
         );
       });

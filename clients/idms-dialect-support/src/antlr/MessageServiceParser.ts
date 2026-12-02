@@ -15,9 +15,28 @@
  *
  */
 
-import { Parser } from "antlr4ng";
+import { Parser, RecognitionException } from "antlr4ng";
 import { MessageService } from "../engine/services/MessageService";
 import { tryParseInt } from "../engine/util";
+
+/**
+ * Passed to the error listeners for dialect validation errors. Carries the
+ * message key so the reported diagnostic can use it as its code.
+ */
+export class DialectValidationException extends RecognitionException {
+  public constructor(
+    public readonly code: string,
+    message: string,
+    recognizer: Parser,
+  ) {
+    super({
+      message,
+      recognizer,
+      input: recognizer.inputStream,
+      ctx: recognizer.context,
+    });
+  }
+}
 
 export abstract class MessageServiceParser extends Parser {
   private messageService?: MessageService;
@@ -35,7 +54,11 @@ export abstract class MessageServiceParser extends Parser {
 
   public notifyError(template: string, ...parameters: string[]) {
     const message = this.getMessageService().get(template, ...parameters);
-    super.notifyErrorListeners(message, this.getCurrentToken(), null);
+    super.notifyErrorListeners(
+      message,
+      this.getCurrentToken(),
+      new DialectValidationException(template, message, this),
+    );
   }
 
   protected validateValue(actual: string, expected: string) {

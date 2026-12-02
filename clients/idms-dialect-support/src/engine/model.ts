@@ -20,11 +20,18 @@ export const BLANK_STATEMENT = "CONTINUE";
 export const BLANK_VALUE = "ZERO";
 export const SPACE_VALUE = " ";
 
+/**
+ * Diagnostic code for unresolved copybooks. Mirrors ErrorCodes.MISSING_COPYBOOK
+ * on the server; it enables the copybook quick fix and lets BASIC analysis mode suppress it.
+ */
+export const CODE_MISSING_COPYBOOK = "missing copybook";
+
 export interface ParseError {
   line: number;
   column: number;
   message: string;
   range: vscode.Range;
+  code?: string;
 }
 
 /**

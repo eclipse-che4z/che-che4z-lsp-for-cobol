@@ -59,6 +59,7 @@ import {
   createIdmsCopybookDescriptor,
 } from "./model";
 import { constructRange, constructRangeFromTokens } from "./util";
+import { DialectValidationException } from "../antlr/MessageServiceParser";
 
 export class CollectingErrorListener extends BaseErrorListener {
   public readonly errors: ParseError[] = [];
@@ -69,7 +70,7 @@ export class CollectingErrorListener extends BaseErrorListener {
     line: number,
     charPositionInLine: number,
     msg: string,
-    _e: RecognitionException | null,
+    e: RecognitionException | null,
   ): void {
     this.errors.push({
       line,
@@ -80,6 +81,7 @@ export class CollectingErrorListener extends BaseErrorListener {
         line,
         charPositionInLine,
       ),
+      code: e instanceof DialectValidationException ? e.code : undefined,
     });
   }
 

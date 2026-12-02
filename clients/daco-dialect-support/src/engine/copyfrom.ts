@@ -76,14 +76,10 @@ function generateReplacementAndInsertTexts(
 
   if (variables.length === 0) {
     context.addDiagnostic(
-      new vscode.Diagnostic(
-        copyFromVariable.copyFromRange,
-        messageService.get(
-          "validation.copy_from.noMatchingVariable",
-          copyFromVariable.name,
-        ),
-        vscode.DiagnosticSeverity.Error,
-      ),
+      messageService.createDiagnostic(copyFromVariable.copyFromRange, {
+        key: "validation.copy_from.noMatchingVariable",
+        args: [copyFromVariable.name],
+      }),
     );
     return { replace: replacementText, insert: "", items: [] };
   }
@@ -98,11 +94,9 @@ function generateReplacementAndInsertTexts(
 
   if (suffix.length !== 2) {
     context.addDiagnostic(
-      new vscode.Diagnostic(
-        copyFromVariable.nameRange,
-        messageService.get("validation.copy_from.retrieve.suffix"),
-        vscode.DiagnosticSeverity.Error,
-      ),
+      messageService.createDiagnostic(copyFromVariable.nameRange, {
+        key: "validation.copy_from.retrieve.suffix",
+      }),
     );
     return { replace: replacementText, insert: "", items: [] };
   }

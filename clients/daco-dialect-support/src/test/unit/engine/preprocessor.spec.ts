@@ -85,6 +85,7 @@ describe("DaCoPreprocessor test", () => {
       expect.objectContaining({
         severity: DiagnosticSeverity.Error,
         message: "Invalid layout identifier",
+        code: "validation.layout_identifier",
         range: expect.objectContaining({
           start: expect.objectContaining({ line: 8, character: 23 }),
           end: expect.objectContaining({ line: 8, character: 32 }),
@@ -174,7 +175,10 @@ describe("DaCoPreprocessor test", () => {
     );
 
     expect(context.addDiagnostic).toHaveBeenCalledWith(
-      expect.objectContaining({ message: "NAME-ABC: Copybook not found" }),
+      expect.objectContaining({
+        message: "NAME-ABC: Copybook not found",
+        code: "missing copybook",
+      })
     );
   });
 
