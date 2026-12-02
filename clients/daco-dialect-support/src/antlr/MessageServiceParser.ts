@@ -11,9 +11,28 @@
  * Contributors:
  *   Broadcom - initial API and implementation
  */
-import { Parser, Token } from "antlr4ng";
+import { Parser, RecognitionException, Token } from "antlr4ng";
 import { MessageService } from "../engine/services/MessageService";
 import { tryParseInt } from "../engine/util";
+
+/**
+ * Passed to the error listeners for dialect validation errors. Carries the
+ * message key so the reported diagnostic can use it as its code.
+ */
+export class DialectValidationException extends RecognitionException {
+  public constructor(
+    public readonly code: string,
+    message: string,
+    recognizer: Parser,
+  ) {
+    super({
+      message,
+      recognizer,
+      input: recognizer.inputStream,
+      ctx: recognizer.context,
+    });
+  }
+}
 
 export abstract class MessageServiceParser extends Parser {
   private static readonly ALPHANUMERIC: RegExp = /^[a-zA-Z0-9]+$/;
@@ -41,13 +60,21 @@ export abstract class MessageServiceParser extends Parser {
       param2 ?? "",
     );
 
-    super.notifyErrorListeners(message, this.getCurrentToken(), null);
+    super.notifyErrorListeners(
+      message,
+      this.getCurrentToken(),
+      new DialectValidationException(template, message, this),
+    );
     return message;
   }
 
   private notifyErrorEx(template: string, token?: Token): string {
     const message = this.getMessageService().get(template, token?.text ?? "");
-    super.notifyErrorListeners(message, token || this.getCurrentToken(), null);
+    super.notifyErrorListeners(
+      message,
+      token || this.getCurrentToken(),
+      new DialectValidationException(template, message, this),
+    );
     return message;
   }
 

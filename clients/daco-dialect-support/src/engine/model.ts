@@ -17,11 +17,21 @@ export const BLANK_STATEMENT = "CONTINUE";
 export const BLANK_VALUE = "ZERO";
 export const SPACE_VALUE = " ";
 
+/**
+ * Diagnostic code for unresolved copybooks. Mirrors ErrorCodes.MISSING_COPYBOOK
+ * on the server; it enables the copybook quick fix and lets BASIC analysis mode suppress it.
+ */
+export const CODE_MISSING_COPYBOOK = "missing copybook";
+
+/** Diagnostic code for obsolete code, as known to the server */
+export const CODE_OBSOLETE_CODE = "cobolParser.ObsoleteCode";
+
 export interface ParseError {
   line: number;
   column: number;
   message: string;
   range: vscode.Range;
+  code?: string;
 }
 
 export class ProgramInfo {
@@ -91,6 +101,7 @@ export type VariableDescriptor =
 export type DiagnosticMessage = {
   severity: vscode.DiagnosticSeverity;
   template: string;
+  code?: string;
 };
 
 export class StatementDescriptor {

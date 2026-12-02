@@ -54,6 +54,7 @@ describe("copy-from parsing test", () => {
       expect.objectContaining({
         message: "Source for NAME-XAA not found",
         range: range,
+        code: "validation.copy_from.noMatchingVariable",
       }),
     );
     expect(context.insert).not.toHaveBeenCalled();

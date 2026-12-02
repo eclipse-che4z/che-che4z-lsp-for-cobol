@@ -28,6 +28,7 @@ export function addParsingErrors(
       message: error.message,
       range: error.range,
       source: "COBOL Language Support (dialect)",
+      code: error.code,
     });
   });
 }

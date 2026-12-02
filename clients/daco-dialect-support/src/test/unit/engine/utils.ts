@@ -22,5 +22,6 @@ export function createMessageService() {
     "validation.copy_from.retrieve.suffix": "Cannot retrieve suffix",
     "validation.copy_from.noMatchingVariable": "Source for {0} not found",
     "copybook.not_found": "{0}: Copybook not found",
+    "parsers.deprecated": "The code block is deprecated and not supported",
   });
 }

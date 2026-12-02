@@ -26,6 +26,7 @@ import { addParsingErrors, extractSuffix, updateVariableName } from "./util";
 import { CopybookContentLexer } from "../generated/CopybookContentLexer";
 import { CopybookContentParser } from "../generated/CopybookContentParser";
 import {
+  CODE_MISSING_COPYBOOK,
   CopybookDescriptor,
   CopybookDescriptorPD,
   ParseError,
@@ -148,12 +149,12 @@ export class CopybookPreprocessor {
       );
 
       if (!copybook) {
-        const message = this.messageService.get(
-          "copybook.not_found",
-          descriptor.name,
-        );
         context.addDiagnostic(
-          new vscode.Diagnostic(descriptor.nameRange, message),
+          this.messageService.createDiagnostic(
+            descriptor.nameRange,
+            { key: "copybook.not_found", args: [descriptor.name] },
+            { code: CODE_MISSING_COPYBOOK },
+          ),
         );
         context.replace(descriptor.statementRange, "");
         continue;
@@ -178,15 +179,11 @@ export class CopybookPreprocessor {
     statementRange: vscode.Range,
   ) {
     if (!suffix) {
-      const message = this.messageService.get(
-        "validation.missing.layout_usage",
-      );
-
       context.addDiagnostic(
-        new vscode.Diagnostic(
+        this.messageService.createDiagnostic(
           statementRange,
-          message,
-          vscode.DiagnosticSeverity.Warning,
+          { key: "validation.missing.layout_usage" },
+          { severity: vscode.DiagnosticSeverity.Warning },
         ),
       );
     }

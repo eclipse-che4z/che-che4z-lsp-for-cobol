@@ -19,6 +19,7 @@ import { IdmsCopyParser } from "../generated/IdmsCopyParser";
 import { IdmsLexer } from "../generated/IdmsLexer";
 import { IdmsParser } from "../generated/IdmsParser";
 import {
+  CODE_MISSING_COPYBOOK,
   IdmsCopybookDescriptor,
   ParseError,
   StatementDescriptor,
@@ -227,15 +228,13 @@ export class IdmsCopybookPreprocessor {
       if (adjustedLevel <= HIGHEST_LEVEL_FOR_ADJUSTMENT) {
         variable.level = adjustedLevel;
       } else if (!SPECIAL_LEVELS.has(variable.level)) {
-        const diagnostic = new vscode.Diagnostic(
+        const diagnostic = this.messageService.createDiagnostic(
           variable.range,
-          this.messageService.get(
-            "IdmsDialect.maxAdjustmentExceed",
-            adjustedLevel,
-            delta,
-            variable.level,
-          ),
-          vscode.DiagnosticSeverity.Warning,
+          {
+            key: "IdmsDialect.maxAdjustmentExceed",
+            args: [adjustedLevel, delta, variable.level],
+          },
+          { severity: vscode.DiagnosticSeverity.Warning },
         );
         diagnostic.relatedInformation = [
           new vscode.DiagnosticRelatedInformation(
@@ -269,10 +268,10 @@ export class IdmsCopybookPreprocessor {
     name: string,
   ): void {
     context.addDiagnostic(
-      new vscode.Diagnostic(
+      this.messageService.createDiagnostic(
         descriptor.usage.range,
-        this.messageService.get(messageKey, name),
-        vscode.DiagnosticSeverity.Error,
+        { key: messageKey, args: [name] },
+        { code: CODE_MISSING_COPYBOOK },
       ),
     );
     context.replace(descriptor.statement.range, "");
