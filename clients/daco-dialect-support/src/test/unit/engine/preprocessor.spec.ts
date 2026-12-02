@@ -178,7 +178,7 @@ describe("DaCoPreprocessor test", () => {
       expect.objectContaining({
         message: "NAME-ABC: Copybook not found",
         code: "missing copybook",
-      })
+      }),
     );
   });
 
