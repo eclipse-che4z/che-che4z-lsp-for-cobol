@@ -605,16 +605,9 @@ jobs:
           name: vsix-idms-dialect
           path: dialects-idms
       - name: Restore idms jar and dist folder
-        if: runner.os != 'Windows'
         run: |
           unzip -j dialects-idms/*.vsix extension/dist/extension.js extension/dist/extension.js.map -d clients/idms-dialect-support/dist/
           unzip -j dialects-idms/*.vsix extension/server/jar/dialect-idms.jar -d clients/idms-dialect-support/server/jar
-        shell: bash
-      - name: Restore idms jar and dist folder (Windows)
-        if: runner.os == 'Windows'
-        run: |
-          7z e -y dialects-idms/*.vsix extension/dist/extension.js extension/dist/extension.js.map -oclients/idms-dialect-support/dist/
-          7z e -y dialects-idms/*.vsix extension/server/jar/dialect-idms.jar -oclients/idms-dialect-support/server/jar
         shell: bash
       - name: Retrieve daco dialect
         uses: actions/download-artifact@v8
@@ -622,16 +615,9 @@ jobs:
           name: vsix-daco-dialect
           path: dialects-daco
       - name: Restore daco jar and dist folder
-        if: runner.os != 'Windows'
         run: |
           unzip -j dialects-daco/*.vsix extension/dist/extension.js extension/dist/extension.js.map -d clients/daco-dialect-support/dist/
           unzip -j dialects-daco/*.vsix extension/server/jar/dialect-daco.jar -d clients/daco-dialect-support/server/jar
-        shell: bash
-      - name: Restore daco jar and dist folder (Windows)
-        if: runner.os == 'Windows'
-        run: |
-          7z e -y dialects-daco/*.vsix extension/dist/extension.js extension/dist/extension.js.map -oclients/daco-dialect-support/dist/
-          7z e -y dialects-daco/*.vsix extension/server/jar/dialect-daco.jar -oclients/daco-dialect-support/server/jar
         shell: bash
       - name: Retrieve Sample dialect
         uses: actions/download-artifact@v8
@@ -639,15 +625,8 @@ jobs:
           name: vsix-sample-dialect
           path: dialects-sample
       - name: Restore Sample dist folder
-        if: runner.os != 'Windows'
         run: |
           unzip -j dialects-sample/*.vsix extension/dist/extension.js extension/dist/extension.js.map -d clients/sample-dialect-support/dist/
-        shell: bash
-      - name: Restore Sample dist folder (Windows)
-        if: runner.os == 'Windows'
-        run: |
-          7z e -y dialects-sample/*.vsix extension/dist/extension.js extension/dist/extension.js.map -oclients/sample-dialect-support/dist/
-        shell: bash
       - name: Run extension unit tests
         run: npm run test
         working-directory: clients/cobol-lsp-vscode-extension
