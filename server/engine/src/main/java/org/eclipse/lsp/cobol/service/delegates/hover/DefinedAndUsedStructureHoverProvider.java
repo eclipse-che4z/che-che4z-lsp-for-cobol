@@ -85,6 +85,8 @@ public class DefinedAndUsedStructureHoverProvider implements HoverProvider {
             .get()
             .getDepthFirstStream()
             .filter(n -> defs.contains(n.getLocality().toLocation()))
+            // Only definition-name nodes should count.
+            .filter(DefinedAndUsedStructure.class::isInstance)
             .filter(n -> !VARIABLE_DEFINITION_NODE_TYPES.contains(n.getNodeType()))
             .collect(Collectors.toSet());
     Stream<Hover> hoverStream = Stream.empty();
