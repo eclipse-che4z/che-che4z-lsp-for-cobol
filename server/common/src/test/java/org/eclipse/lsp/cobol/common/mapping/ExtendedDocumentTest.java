@@ -206,4 +206,33 @@ class ExtendedDocumentTest {
     Location location = document.mapLocation(new Range(new Position(9, 8), new Position(9, 15)));
     assertEquals(divisionRange, location.getRange());
   }
+
+  @Test
+  void testGeneratedStatementCoversOriginalCode() {
+    document =
+        new ExtendedDocument(
+            "       IDENTIFICATION DIVISION.\n"
+                + "       PROGRAM-ID. OPTSAME.\n"
+                + "       PROCEDURE DIVISION.\n"
+                + "       MAIN-PARA.\n"
+                + "           DISPLAY \"START\".\n"
+                + "           GOBACK.\n"
+                + "       UNUSED-SAME-LINE-PARA.\n"
+                + "           OPT DISPLAY \"FIRST\" END-OPT\n"
+                + "           OPT DISPLAY \"SECOND\"\n"
+                + "               DISPLAY \"THIRD\" END-OPT.",
+            documentUri);
+    // A dialect converts the last OPT ... END-OPT. to IF ... END-IF.
+    document.replace(range(8, 11, 8, 14), "   ");
+    document.replace(range(8, 14, 8, 14), "IF RETURN-CODE = 0 ");
+    document.replace(range(9, 31, 9, 39), "        ");
+    document.replace(range(9, 39, 9, 39), "END-IF.");
+    document.commitTransformations();
+
+    assertEquals(range(8, 14, 9, 39), document.mapLocation(range(8, 14, 9, 45)).getRange());
+  }
+
+  private static Range range(int startLine, int startChar, int endLine, int endChar) {
+    return new Range(new Position(startLine, startChar), new Position(endLine, endChar));
+  }
 }

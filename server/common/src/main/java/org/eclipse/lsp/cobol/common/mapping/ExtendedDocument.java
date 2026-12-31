@@ -332,6 +332,8 @@ public class ExtendedDocument {
       if (currentChar < 0) {
         currentChar = position.getCharacter();
       }
+    } else if (line.size() > 0) {
+      currentChar += currentText.getLines().get(currentLine).size() - line.size();
     }
     return new Position(currentLine, currentChar);
   }
