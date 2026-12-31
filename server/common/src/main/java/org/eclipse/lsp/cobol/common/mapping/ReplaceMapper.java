@@ -17,6 +17,7 @@ package org.eclipse.lsp.cobol.common.mapping;
 import java.util.Optional;
 import org.eclipse.lsp4j.Location;
 import org.eclipse.lsp4j.Range;
+import org.eclipse.lsp4j.util.Positions;
 
 /** Provides mapping functionality in case of replacement applied */
 class ReplaceMapper implements Mapper {
@@ -51,7 +52,12 @@ class ReplaceMapper implements Mapper {
               endCharacter.getInstantLocation().getRange().getEnd());
       return new Location(startCharacter.getUri(), calculatedRange);
     }
-    return Optional.ofNullable(startCharacter.getInstantLocation())
-        .orElse(endCharacter.getInstantLocation());
+    Location end = endCharacter.getInstantLocation();
+    Location location = Optional.ofNullable(startCharacter.getInstantLocation()).orElse(end);
+    if (end != null && Positions.isBefore(location.getRange().getEnd(), end.getRange().getEnd())) {
+      return new Location(
+          location.getUri(), new Range(location.getRange().getStart(), end.getRange().getEnd()));
+    }
+    return location;
   }
 }

@@ -42,7 +42,7 @@ suite("Integration Test Suite: Dialect specific tests", function () {
       25,
       28,
       25,
-      30,
+      36,
       "COBOL Language Support (parsing)",
     );
 

@@ -76,6 +76,10 @@ public class ExtendedText {
     MappedCharacter endCharacter = getCharacterAt(range.getEnd());
     if (endCharacter == null) {
       endCharacter = startCharacter;
+    } else if (endCharacter.getOriginalPosition() == null && range.getEnd().getCharacter() > 0) {
+      MappedCharacter last =
+          getCharacterAt(new Position(range.getEnd().getLine(), range.getEnd().getCharacter() - 1));
+      endCharacter = last.getOriginalPosition() == null ? last : endCharacter;
     }
     if (startCharacter == null && endCharacter == null) {
       return new Location(uri, range);
